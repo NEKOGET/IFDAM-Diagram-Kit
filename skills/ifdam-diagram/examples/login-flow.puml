@@ -1,0 +1,48 @@
+@startuml
+title IFDAM Sample
+
+top to bottom direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam svgLinkTarget _top
+skinparam defaultFontName "Hiragino Sans"
+skinparam defaultTextAlignment left
+skinparam ArrowColor #64748B
+skinparam ArrowThickness 1.4
+
+skinparam rectangle {
+  BackgroundColor #EEF7FF
+  BorderColor #2563EB
+  FontColor #1D2733
+  RoundCorner 0
+}
+
+skinparam usecase {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+  FontColor #064E3B
+}
+
+skinparam cloud {
+  BackgroundColor #FFF3C4
+  BorderColor #D97706
+  FontColor #7C2D12
+}
+
+rectangle "ログイン画面\n--\nVIEW\n・ログインフォーム\n・パスワード再設定リンク\n・エラーメッセージ\n--\nINPUT\n・メールアドレス\n・パスワード\n--\nACTION\n・ログインする\n・パスワードを再設定する" as LoginScreen
+
+cloud "ログインする\nをクリック" as LoginClick
+
+usecase "入力内容を確認する\n必須入力と形式を確認する" as ValidateInput
+
+usecase "認証する\nアカウントを確認し、成功時はセッションを作成する" as AuthProcess
+
+rectangle "マイページ\n--\nVIEW\n・ユーザー名\n・お知らせ\n・メニュー\n--\nINPUT\n・なし\n--\nACTION\n・設定を開く\n・ログアウトする" as MyPage
+
+LoginScreen -down-> LoginClick
+LoginClick -down-> ValidateInput
+ValidateInput -down-> AuthProcess
+AuthProcess -down-> MyPage : 成功
+AuthProcess -left-> LoginScreen : 失敗
+
+@enduml

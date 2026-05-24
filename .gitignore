@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# PlantUML / Graphviz temporary files
+*.tmp
+*.bak
+
+# Local environment
+.env
+.env.*
